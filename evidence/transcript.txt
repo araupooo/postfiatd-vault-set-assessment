@@ -1,0 +1,60 @@
+$ git clone <repo> && cd <repo>
+$ sha256sum -c evidence/SHA256SUMS
+report.md: OK
+README.md: OK
+harness/vaultset.py: OK
+evidence/harness.log: OK
+evidence/transcript.txt: OK
+$ bash run_all.sh
+report.md: OK
+README.md: OK
+harness/vaultset.py: OK
+evidence/harness.log: OK
+evidence/transcript.txt: OK
+case=zero-vault-id result=temMALFORMED expected=temMALFORMED status=PASS
+case=data-empty result=temMALFORMED expected=temMALFORMED status=PASS
+case=data-ok result=tesSUCCESS expected=tesSUCCESS status=PASS
+case=assets-max-negative result=temMALFORMED expected=temMALFORMED status=PASS
+case=nothing-updated result=temMALFORMED expected=temMALFORMED status=PASS
+case=update-ok result=tesSUCCESS expected=tesSUCCESS status=PASS
+case=vault-missing result=tecNO_ENTRY expected=tecNO_ENTRY status=PASS
+case=not-owner result=tecNO_PERMISSION expected=tecNO_PERMISSION status=PASS
+case=issuance-missing result=tefINTERNAL expected=tefINTERNAL status=PASS
+case=domain-on-public result=tecNO_PERMISSION expected=tecNO_PERMISSION status=PASS
+case=domain-missing result=tecOBJECT_NOT_FOUND expected=tecOBJECT_NOT_FOUND status=PASS
+case=domain-clear-zero-ok result=tesSUCCESS expected=tesSUCCESS status=PASS
+case=issuance-not-private result=tefINTERNAL expected=tefINTERNAL status=PASS
+case=preclaim-ok result=tesSUCCESS expected=tesSUCCESS status=PASS
+case=limit-below-total result=tecLIMIT_EXCEEDED expected=tecLIMIT_EXCEEDED status=PASS
+case=limit-equal-total result=tesSUCCESS expected=tesSUCCESS status=PASS
+case=limit-zero-unlimited result=tesSUCCESS expected=tesSUCCESS status=PASS
+case=limit-above-total result=tesSUCCESS expected=tesSUCCESS status=PASS
+case=account-deletion-vault-gone result=tecNO_ENTRY expected=tecNO_ENTRY status=PASS
+case=resource-exhaustion-1000-sets result=1000 expected=1000 status=PASS
+case=resource-exhaustion-fee-bound result=50 expected=50 status=PASS
+case=manifest-report.md result=123aa2d547d45b12e612ab2b42d13191bc22d11448f87094c554ff1d52c05807 expected=123aa2d547d45b12e612ab2b42d13191bc22d11448f87094c554ff1d52c05807 status=PASS
+case=manifest-README.md result=a2c25c9c3aeac59daceef496925208c92f5b99a6840e50485e6c4ffa1d8a792c expected=a2c25c9c3aeac59daceef496925208c92f5b99a6840e50485e6c4ffa1d8a792c status=PASS
+case=manifest-tamper-detected result=True expected=True status=PASS
+manifest-tamper recorded=123aa2d547d45b12e612ab2b42d13191bc22d11448f87094c554ff1d52c05807 actual=bffd1e520b4a40d92430cdd97cdca8fa3f830f87f705725900b9824e424abe35
+cases=24 passed=24
+harness=PASS
+report.md: OK
+README.md: OK
+harness/vaultset.py: OK
+evidence/harness.log: OK
+evidence/transcript.txt: OK
+exit=0
+$ tamper-abort check (same commands as CI tamper-abort job)
+report.md: FAILED
+README.md: OK
+harness/vaultset.py: OK
+evidence/harness.log: OK
+evidence/transcript.txt: OK
+sha256sum: WARNING: 1 computed checksum did NOT match
+ABORT before regeneration: manifest verification failed as expected
+report.md: OK
+README.md: OK
+harness/vaultset.py: OK
+evidence/harness.log: OK
+evidence/transcript.txt: OK
+manifest restored and verified OK
